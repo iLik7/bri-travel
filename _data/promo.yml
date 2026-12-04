@@ -1,6 +1,79 @@
 judul_halaman: Promo Bulan Ini
 keterangan: Harga spesial untuk keberangkatan terdekat. Kuota terbatas, amankan kursi Anda lewat WhatsApp.
 daftar:
+  - nama: Umroh Awal Tahun & Syawal 2027
+    tagline: Perjalanan Ibadah Nyaman, Berkah Sepanjang Tahun
+    poster: /images/promo/umroh-awal-tahun-syawal-2027.jpg
+    tampil: true
+    termasuk:
+      - Visa Umroh
+      - Tiket pesawat PP
+      - Transportasi
+      - Hotel
+      - Air Zamzam
+      - Muthowif
+      - Handling
+      - Siskopatuh
+      - Makan 3x sehari
+      - Perlengkapan
+      - Asuransi
+    jadwal:
+      - tanggal: 10 Januari 2027
+        durasi: 12 Hari
+        maskapai: Garuda Indonesia
+        rute: SUB – JED // JED – SUB
+        hotel_makkah: Ishraq Ajyad / setaraf
+        hotel_madinah: Sama Al Massi / setaraf
+        harga: Rp 38 juta
+        bonus: ""
+      - tanggal: 21 Januari 2027
+        durasi: 12 Hari
+        maskapai: Garuda Indonesia
+        rute: SUB – JED // JED – SUB
+        hotel_makkah: Elaf Al Bait / setaraf
+        hotel_madinah: Sama Al Massi / setaraf
+        harga: Rp 45 juta
+        bonus: ""
+      - tanggal: 27 Januari 2027
+        durasi: 17 Hari
+        maskapai: Garuda Indonesia
+        rute: SUB – JED // JED – SUB
+        hotel_makkah: Makarem Rose / setaraf
+        hotel_madinah: Sama Al Massi / setaraf
+        harga: Rp 42 juta
+        bonus: ""
+      - tanggal: 7 Februari 2027 (Ramadhan)
+        durasi: 12 Hari
+        maskapai: Garuda Indonesia
+        rute: SUB – JED // JED – SUB
+        hotel_makkah: Makarem Rose / setaraf
+        hotel_madinah: Mirage Al Salam / setaraf
+        harga: Rp 42 juta
+        bonus: Makan 2x sahur & buka
+      - tanggal: 25 Februari 2027 (Ramadhan)
+        durasi: 16 Hari
+        maskapai: Garuda Indonesia
+        rute: SUB – JED // JED – SUB
+        hotel_makkah: Ishraq Ajyad / setaraf
+        hotel_madinah: Pinewood / setaraf
+        harga: Rp 49,5 juta
+        bonus: Makan 2x sahur & buka
+      - tanggal: 13 Maret 2027 (Syawal)
+        durasi: 12 Hari
+        maskapai: Lion Air
+        rute: SUB – JED // JED – SUB
+        hotel_makkah: Makarem Rose / setaraf
+        hotel_madinah: Sama Al Massi / setaraf
+        harga: Rp 38 juta
+        bonus: ""
+      - tanggal: 14 Maret 2027 (Syawal)
+        durasi: 9 Hari
+        maskapai: Garuda Indonesia
+        rute: SUB – JED // JED – SUB
+        hotel_makkah: Makarem Rose / setaraf
+        hotel_madinah: Sama Al Massi / setaraf
+        harga: Rp 34 juta
+        bonus: ""
   - nama: Umroh Liburan
     tagline: Ibadah Sempurna, Liburan Berkesan
     poster: /images/promo/umroh-liburan.jpg
@@ -24,18 +97,10 @@ daftar:
         hotel_madinah: Sama Al Massi / setaraf
         harga: Rp 37 juta
         bonus: ""
-      - tanggal: 21 Januari 2027
-        durasi: 12 Hari
-        maskapai: Garuda Indonesia
-        rute: SUB – MED // JED – SUB
-        hotel_makkah: Ishraq Ajyad / setaraf
-        hotel_madinah: Sama Al Massi / setaraf
-        harga: Rp 37 juta
-        bonus: ""
   - nama: Umroh Ramadhan
     tagline: Bersama Meraih Berkah di Bulan Suci
     poster: /images/promo/umroh-ramadhan.jpg
-    tampil: true
+    tampil: false
     termasuk:
       - Visa Umroh
       - Tiket pesawat PP
@@ -66,7 +131,7 @@ daftar:
   - nama: Umroh Syawal
     tagline: Saat Terbaik untuk Beribadah di Tanah Suci
     poster: /images/promo/umroh-syawal.jpg
-    tampil: true
+    tampil: false
     termasuk:
       - Visa Umroh
       - Tiket pesawat PP
