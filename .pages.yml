@@ -35,6 +35,7 @@ content:
           - { name: tagline, label: Tagline, type: string }
           - { name: poster, label: Poster promo (upload dari Canva sebagai JPG), type: image }
           - { name: tampil, label: Tampilkan di website, type: boolean, default: true }
+          - { name: tampil_tulisan, label: Tampilkan tulisan jadwal & harga (matikan kalau cuma mau tampil gambar flyer), type: boolean, default: true }
           - { name: termasuk, label: Harga sudah termasuk, type: string, list: true }
           - name: jadwal
             label: Jadwal keberangkatan
@@ -126,6 +127,7 @@ content:
           - { name: paket, label: Paket (contoh Paket 12 Hari), type: string }
           - { name: jumlah_jamaah, label: Jumlah jamaah (opsional), type: string }
           - { name: tampil, label: Tampilkan di website, type: boolean, default: true }
+          - { name: tampil_tulisan, label: Tampilkan tulisan jadwal & harga (matikan kalau cuma mau tampil gambar flyer), type: boolean, default: true }
           - name: video
             label: Video (MP4 vertikal, di bawah 10 MB per video)
             type: object

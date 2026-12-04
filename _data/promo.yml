@@ -78,6 +78,7 @@ daftar:
     tagline: Ibadah Sempurna, Liburan Berkesan
     poster: /images/promo/umroh-liburan.jpg
     tampil: true
+    tampil_tulisan: false
     termasuk:
       - Visa Umroh
       - Tiket pesawat PP
@@ -132,6 +133,7 @@ daftar:
     tagline: Saat Terbaik untuk Beribadah di Tanah Suci
     poster: /images/promo/umroh-syawal.jpg
     tampil: true
+    tampil_tulisan: false
     termasuk:
       - Visa Umroh
       - Tiket pesawat PP
