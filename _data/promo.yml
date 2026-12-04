@@ -97,18 +97,10 @@ daftar:
         hotel_madinah: Sama Al Massi / setaraf
         harga: Rp 37 juta
         bonus: ""
-      - tanggal: 21 Januari 2027
-        durasi: 12 Hari
-        maskapai: Garuda Indonesia
-        rute: SUB – MED // JED – SUB
-        hotel_makkah: Ishraq Ajyad / setaraf
-        hotel_madinah: Sama Al Massi / setaraf
-        harga: Rp 37 juta
-        bonus: ""
   - nama: Umroh Ramadhan
     tagline: Bersama Meraih Berkah di Bulan Suci
     poster: /images/promo/umroh-ramadhan.jpg
-    tampil: true
+    tampil: false
     termasuk:
       - Visa Umroh
       - Tiket pesawat PP
