@@ -117,9 +117,13 @@ layout: default
         <div class="kalk-input">
           <label for="k-paket">Paket impian (harga acuan promo saat ini)</label>
           <select id="k-paket">
-            {%- for p in site.data.promo.daftar %}{% if p.tampil != false %}{% for j in p.jadwal %}
-            <option value="{{ j.harga }}" data-nama="{{ p.nama }}">{{ p.nama }} {{ j.durasi }} · {{ j.harga }}</option>
-            {%- endfor %}{% endif %}{% endfor %}
+            {%- for p in site.data.promo.daftar %}{% if p.tampil != false %}
+            <optgroup label="{{ p.nama }}">
+            {%- for j in p.jadwal %}
+            <option value="{{ j.harga }}" data-nama="{{ p.nama }} keberangkatan {{ j.tanggal }}">{{ j.tanggal }} · {{ j.durasi }} · {{ j.harga }}</option>
+            {%- endfor %}
+            </optgroup>
+            {%- endif %}{% endfor %}
             <option value="lain" data-nama="">Harga lain…</option>
           </select>
           <div id="k-lain-wrap" hidden>
