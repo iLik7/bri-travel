@@ -12,10 +12,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ judul }}</title>
   <meta name="description" content="{{ deskripsi }}">
-  <meta name="keywords" content="travel umroh surabaya, umroh surabaya, promo umroh, umroh ramadhan, umroh syawal, haji, umroh plus, umroh private, Barokah Ridho Ilahi">
   <meta name="theme-color" content="#1f2437">
+  {%- if page.url == "/404.html" %}
+  <meta name="robots" content="noindex">
+  {%- endif %}
   <link rel="canonical" href="{{ page.url | absolute_url }}">
-  <meta property="og:type" content="website">
+  <meta property="og:type" content="{% if page.layout == 'artikel' %}article{% else %}website{% endif %}">
   <meta property="og:locale" content="id_ID">
   <meta property="og:site_name" content="Barokah Ridho Ilahi">
   <meta property="og:title" content="{{ judul }}">
@@ -33,6 +35,10 @@
   {
     "@context": "https://schema.org",
     "@type": "TravelAgency",
+    "@id": "{{ '/' | absolute_url }}#travel",
+    "description": {{ site.description | jsonify }},
+    "areaServed": ["Surabaya", "Jawa Timur"],
+    "hasMap": "{{ u.link_maps }}",
     "name": "PT. Barokah Ridho Ilahi",
     "url": "{{ '/' | absolute_url }}",
     "logo": "{{ '/images/logo.png' | absolute_url }}",
@@ -41,7 +47,7 @@
     "email": "{{ u.email }}",
     "address": {"@type": "PostalAddress", "streetAddress": "{{ u.alamat }}", "addressLocality": "Surabaya", "addressRegion": "Jawa Timur", "addressCountry": "ID"},
     "openingHours": "Mo-Fr 09:00-16:00"{% if u.tiktok != '' or u.instagram != '' or u.facebook != '' or u.youtube != '' %},
-    "sameAs": [{% assign first = true %}{% for k in "instagram,facebook,tiktok,youtube" | split: "," %}{% if u[k] != '' %}{% unless first %},{% endunless %}"{{ u[k] }}"{% assign first = false %}{% endif %}{% endfor %}]{% endif %}
+    "sameAs": [{% assign first = true %}{% assign sosmed = "instagram,facebook,tiktok,youtube" | split: "," %}{% for k in sosmed %}{% if u[k] != '' %}{% unless first %},{% endunless %}"{{ u[k] }}"{% assign first = false %}{% endif %}{% endfor %}]{% endif %}
   }
   </script>
 </head>
@@ -121,7 +127,8 @@
 <footer class="footer">
   <div class="wrap footer-inner">
     <img src="{{ '/images/logo.png' | relative_url }}" alt="Barokah Ridho Ilahi" width="150" height="57" loading="lazy">
-    <p>© {{ site.time | date: "%Y" }} PT. Barokah Ridho Ilahi. Travel Umroh &amp; Haji, Surabaya. · <a href="{{ '/legalitas/' | relative_url }}">Legalitas</a> · <a href="{{ '/artikel/' | relative_url }}">Artikel</a></p>
+    <p>© {{ site.time | date: "%Y" }} PT. Barokah Ridho Ilahi. Travel Umroh &amp; Haji, Surabaya. · <a href="{{ '/legalitas/' | relative_url }}">Legalitas</a> · <a href="{{ '/promo/' | relative_url }}">Promo Umroh</a> · <a href="{{ '/artikel/' | relative_url }}">Artikel</a>
+      {%- assign topik_kaki = site.pages | where: "layout", "topik" | sort: "title" %}{% for t in topik_kaki %} · <a href="{{ t.url | relative_url }}">{{ t.title }}</a>{% endfor %}</p>
   </div>
 </footer>
 

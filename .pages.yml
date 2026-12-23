@@ -18,7 +18,32 @@ content:
       - { name: judul, label: Judul untuk Google (opsional), type: string }
       - { name: deskripsi, label: Deskripsi untuk Google (opsional), type: text }
       - { name: gambar, label: Gambar sampul, type: image }
+      - { name: diperbarui, label: Tanggal terakhir diperbarui (opsional), type: date }
+      - { name: tabel_harga, label: Tampilkan tabel harga otomatis dari Promo Bulan Ini, type: boolean, default: false }
       - { name: body, label: Isi artikel, type: rich-text }
+  - name: topik
+    label: Halaman Topik (Umroh Syawal, Ramadhan, dll)
+    type: collection
+    path: topik
+    filename: "{primary}.md"
+    view:
+      fields: [ title ]
+    fields:
+      - { name: layout, label: Layout, type: string, hidden: true, default: topik }
+      - { name: title, label: Judul halaman, type: string, required: true }
+      - { name: permalink, label: "Alamat halaman (contoh /umroh-syawal-2027/, jangan diubah setelah tayang)", type: string, required: true }
+      - { name: kunci, label: "Kata kunci jadwal (contoh Syawal: semua jadwal promo yang tanggalnya memuat kata ini tampil otomatis)", type: string, required: true }
+      - { name: ringkasan, label: Kalimat pembuka, type: text }
+      - { name: judul, label: Judul untuk Google, type: string }
+      - { name: deskripsi, label: Deskripsi untuk Google, type: text }
+      - name: faq
+        label: Pertanyaan & jawaban
+        type: object
+        list: true
+        fields:
+          - { name: tanya, label: Pertanyaan, type: string }
+          - { name: jawab, label: Jawaban, type: text }
+      - { name: body, label: Isi halaman, type: rich-text }
   - name: promo
     label: Promo Bulan Ini
     type: file
@@ -41,7 +66,7 @@ content:
             type: object
             list: true
             fields:
-              - { name: tanggal, label: Tanggal berangkat, type: string }
+              - { name: tanggal, label: "Tanggal berangkat (tambahkan (Syawal) atau (Ramadhan) biar muncul di halaman topiknya)", type: string }
               - { name: durasi, label: Durasi (contoh 12 Hari), type: string }
               - { name: maskapai, label: Maskapai, type: string }
               - { name: rute, label: Rute, type: string }

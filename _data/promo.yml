@@ -77,7 +77,7 @@ daftar:
   - nama: Umroh Liburan
     tagline: Ibadah Sempurna, Liburan Berkesan
     poster: /images/promo/umroh-liburan.jpg
-    tampil: true
+    tampil: false
     termasuk:
       - Visa Umroh
       - Tiket pesawat PP

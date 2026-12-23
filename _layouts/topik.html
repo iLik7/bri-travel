@@ -1,0 +1,71 @@
+---
+layout: default
+---
+{%- assign u = site.data.umum -%}
+{%- capture pesan_t %}Assalamualaikum, saya ingin tanya jadwal dan harga {{ page.title }}.{% endcapture -%}
+{%- assign wa_t = pesan_t | url_encode | replace: "+", "%20" -%}
+  <section class="promo-hero">
+    <div class="wrap">
+      <p class="eyebrow"><a href="{{ '/' | relative_url }}">Beranda</a> · <a href="{{ '/promo/' | relative_url }}">Promo</a></p>
+      <h1>{{ page.title }}</h1>
+      <p class="lead">{{ page.ringkasan }}</p>
+      <div class="actions"><a class="btn btn-light" href="#jadwal">Lihat Jadwal &amp; Harga</a>
+      <a class="btn btn-ghost" href="https://wa.me/{{ u.wa_konsultan }}?text={{ wa_t }}" target="_blank" rel="noopener">Konsultasi Gratis</a></div>
+    </div>
+  </section>
+
+  <section class="section promo-list" id="jadwal">
+    <div class="wrap">
+      <h2 class="title">Jadwal &amp; <b>Harga</b></h2>
+      {%- assign ada = false %}
+      <div class="jadwal-grid">
+        {%- for p in site.data.promo.daftar %}{% if p.tampil != false %}{% for j in p.jadwal %}{% if j.tanggal contains page.kunci %}
+        {%- unless ada %}{% assign ada = true %}{% assign termasuk = p.termasuk %}{% endunless %}
+        {% include jadwal-card.html p=p j=j %}
+        {%- endif %}{% endfor %}{% endif %}{% endfor %}
+      </div>
+      {%- if ada %}
+      {%- if termasuk and termasuk.size > 0 %}
+      <div class="termasuk"><h3>Harga sudah termasuk</h3><ul>{% for t in termasuk %}<li>{{ t }}</li>{% endfor %}</ul></div>
+      {%- endif %}
+      <p class="promo-note">Harga dapat berubah sewaktu-waktu mengikuti ketersediaan kursi dan kurs. Konfirmasi harga terbaru lewat WhatsApp.</p>
+      {%- else %}
+      <p class="sub">Jadwal ini sedang tidak dibuka. Lihat <a href="{{ '/promo/' | relative_url }}">promo yang tersedia sekarang</a> atau tanyakan jadwal berikutnya lewat WhatsApp.</p>
+      {%- endif %}
+    </div>
+  </section>
+
+  <div class="wrap artikel-wrap artikel-body">
+    {{ content }}
+    <h2>Cara daftar dan dokumen</h2>
+    <ol>{% for l in site.data.info.langkah %}<li><strong>{{ l.judul }}.</strong> {{ l.teks }}</li>{% endfor %}</ol>
+    <p>Dokumen yang perlu disiapkan:</p>
+    <ul>{% for d in site.data.info.dokumen %}<li>{{ d }}</li>{% endfor %}</ul>
+    {%- if page.faq and page.faq.size > 0 %}
+    <h2>Pertanyaan yang sering ditanyakan</h2>
+    {%- for f in page.faq %}
+    <h3>{{ f.tanya }}</h3>
+    <p>{{ f.jawab }}</p>
+    {%- endfor %}
+    {%- endif %}
+  </div>
+
+  {%- assign cocok = 0 %}
+  {%- for t in site.data.testimoni %}{% if t.paket contains page.kunci %}{% assign cocok = cocok | plus: 1 %}{% endif %}{% endfor %}
+  <section class="section testi">
+    <div class="wrap">
+      <h2 class="title">Cerita <b>Jamaah Kami</b></h2>
+      <div class="testi-grid{% if cocok == 1 %} testi-satu{% endif %}">
+        {%- for t in site.data.testimoni %}{% if cocok > 0 %}{% unless t.paket contains page.kunci %}{% continue %}{% endunless %}{% endif %}
+        <figure class="testi-card">
+          {%- if t.video and t.video != '' %}
+          <video controls playsinline preload="none" poster="{{ t.foto | relative_url }}" aria-label="Video testimoni {{ t.nama }}"><source src="{{ t.video | relative_url }}" type="video/mp4"></video>
+          {%- else %}<img src="{{ t.foto | relative_url }}" alt="{{ t.nama }}" loading="lazy">{% endif %}
+          <figcaption>{% if t.kutipan and t.kutipan != '' %}<blockquote>“{{ t.kutipan }}”</blockquote>{% endif %}<strong>{{ t.nama }}</strong><span>{{ t.paket }}</span></figcaption>
+        </figure>
+        {%- endfor %}
+      </div>
+      {% include link-topik.html %}
+    </div>
+  </section>
+  {% include remah.html induk="Promo" induk_url="/promo/" nama=page.title %}

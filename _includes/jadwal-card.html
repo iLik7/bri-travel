@@ -1,0 +1,14 @@
+{%- assign u = site.data.umum -%}
+{%- capture pesan %}Assalamualaikum, saya ingin daftar {{ include.p.nama }} keberangkatan {{ include.j.tanggal }} ({{ include.j.durasi }}).{% endcapture %}
+<div class="jadwal">
+  <p class="jadwal-tgl">{{ include.j.tanggal }}</p>
+  <p class="jadwal-meta">{{ include.j.durasi }}{% if include.j.maskapai and include.j.maskapai != '' %} · {{ include.j.maskapai }}{% endif %}</p>
+  {%- if include.j.harga and include.j.harga != '' %}<p class="jadwal-harga">{{ include.j.harga }}</p>{% endif %}
+  <ul>
+    {%- if include.j.rute and include.j.rute != '' %}<li><span>Rute</span>{{ include.j.rute }}</li>{% endif %}
+    {%- if include.j.hotel_makkah and include.j.hotel_makkah != '' %}<li><span>Hotel Makkah</span>{{ include.j.hotel_makkah }}</li>{% endif %}
+    {%- if include.j.hotel_madinah and include.j.hotel_madinah != '' %}<li><span>Hotel Madinah</span>{{ include.j.hotel_madinah }}</li>{% endif %}
+  </ul>
+  {%- if include.j.bonus and include.j.bonus != '' %}<p class="bonus">🎁 {{ include.j.bonus }}</p>{% endif %}
+  <a class="btn btn-wa" href="https://wa.me/{{ u.wa_konsultan }}?text={{ pesan | url_encode | replace: "+", "%20" }}" target="_blank" rel="noopener">Daftar via WhatsApp</a>
+</div>

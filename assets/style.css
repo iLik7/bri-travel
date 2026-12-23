@@ -414,3 +414,22 @@ h1, h2, h3 { font-family: var(--serif); line-height: 1.15; margin: 0 0 .5em; }
   .kalk-input, .kalk-hasil { padding: 24px 20px; }
 }
 .kalk { align-items: start; }
+
+/* Halaman topik, tabel harga, dan link antar halaman */
+.hero h1 .eyebrow { display: block; font-size: .8rem; line-height: 1.6; text-shadow: none; }
+.promo-hero .actions { justify-content: center; }
+.promo-hero .eyebrow a { color: inherit; }
+.link-topik { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px; margin: 26px 0 0; }
+.link-topik span { color: var(--muted); }
+.link-topik a { background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 8px 16px; font-weight: 700; color: var(--navy); text-decoration: none; font-size: .95rem; }
+.link-topik a:hover { border-color: var(--navy); }
+.artikel-body h3 { font-size: 1.25rem; color: var(--navy); margin: 22px 0 6px; }
+.harga-kini h2 { margin-top: 0; }
+.tabel-wrap { overflow-x: auto; background: #fff; border: 1px solid var(--line); border-radius: 14px; }
+.tabel-wrap table { width: 100%; border-collapse: collapse; font-size: .98rem; }
+.tabel-wrap th, .tabel-wrap td { text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--line); }
+.tabel-wrap th { background: var(--sand); color: var(--navy); }
+.tabel-wrap td:last-child { white-space: nowrap; }
+.tabel-wrap tr:last-child td { border-bottom: 0; }
+.testi-grid.testi-satu { grid-template-columns: minmax(0, 360px); justify-content: center; }
+@media (max-width: 760px) { .tabel-wrap th, .tabel-wrap td { padding: 8px 7px; font-size: .84rem; } }
