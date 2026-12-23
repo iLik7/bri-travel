@@ -15,6 +15,7 @@ layout: default
     <div class="wrap artikel-wrap"><img class="artikel-cover" src="{{ page.gambar | relative_url }}" alt="{{ page.judul_artikel | default: page.title }}"></div>
     {%- endif %}
     <div class="wrap artikel-wrap artikel-body">
+      {% if page.tabel_harga %}{% include tabel-harga.html %}{% endif %}
       {{ content }}
       <aside class="artikel-cta">
         <h2>Mau konsultasi dulu?</h2>
@@ -27,5 +28,7 @@ layout: default
     </div>
   </article>
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"Article","headline":{{ page.judul_artikel | default: page.title | jsonify }},"description":{{ page.ringkasan | default: page.deskripsi | jsonify }},"datePublished":"{{ page.date | date_to_xmlschema }}","author":{"@type":"Organization","name":"PT. Barokah Ridho Ilahi"},"publisher":{"@type":"Organization","name":"PT. Barokah Ridho Ilahi","logo":{"@type":"ImageObject","url":"{{ '/images/logo.png' | absolute_url }}"}},"image":"{{ page.gambar | default: '/images/daftar.jpg' | absolute_url }}","mainEntityOfPage":"{{ page.url | absolute_url }}"}
+  {"@context":"https://schema.org","@type":"Article","headline":{{ page.judul_artikel | default: page.title | jsonify }},"description":{{ page.ringkasan | default: page.deskripsi | jsonify }},"datePublished":"{{ page.date | date_to_xmlschema }}","dateModified":"{{ page.diperbarui | default: page.date | date_to_xmlschema }}","author":{"@type":"Organization","name":"PT. Barokah Ridho Ilahi"},"publisher":{"@type":"Organization","name":"PT. Barokah Ridho Ilahi","logo":{"@type":"ImageObject","url":"{{ '/images/logo.png' | absolute_url }}"}},"image":"{{ page.gambar | default: '/images/daftar.jpg' | absolute_url }}","mainEntityOfPage":"{{ page.url | absolute_url }}"}
   </script>
+  {%- assign nama_artikel = page.judul_artikel | default: page.title %}
+  {% include remah.html induk="Artikel" induk_url="/artikel/" nama=nama_artikel %}

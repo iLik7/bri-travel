@@ -1,0 +1,24 @@
+{%- comment -%} Tabel harga otomatis dari _data/promo.yml (menu "Promo Bulan Ini" di Pages CMS). {%- endcomment -%}
+{%- assign min = 9999 -%}{%- assign max = 0 -%}
+{%- for p in site.data.promo.daftar %}{% if p.tampil != false %}{% for j in p.jadwal %}{% if j.harga contains "juta" -%}
+  {%- assign n = j.harga | remove: "Rp" | split: "juta" | first | strip | replace: ",", "." | times: 1.0 -%}
+  {%- if n > 0 and n < min %}{% assign min = n %}{% assign min_teks = j.harga %}{% endif -%}
+  {%- if n > max %}{% assign max = n %}{% assign max_teks = j.harga %}{% endif -%}
+{%- endif %}{% endfor %}{% endif %}{% endfor -%}
+<section class="harga-kini">
+  <h2>Harga paket Umroh dari Surabaya saat ini</h2>
+  {%- if max > 0 %}
+  <p>Paket kami yang sedang dibuka berkisar <strong>{{ min_teks }}</strong>{% if max > min %} sampai <strong>{{ max_teks }}</strong>{% endif %} per orang, berangkat dari Surabaya.</p>
+  <div class="tabel-wrap"><table>
+    <thead><tr><th>Berangkat</th><th>Durasi</th><th>Maskapai</th><th>Harga</th></tr></thead>
+    <tbody>
+    {%- for p in site.data.promo.daftar %}{% if p.tampil != false %}{% for j in p.jadwal %}
+      <tr><td>{{ j.tanggal }}</td><td>{{ j.durasi }}</td><td>{{ j.maskapai }}</td><td><strong>{{ j.harga }}</strong></td></tr>
+    {%- endfor %}{% endif %}{% endfor %}
+    </tbody>
+  </table></div>
+  <p><small>Harga dapat berubah sewaktu-waktu. Detail hotel dan fasilitas ada di halaman <a href="{{ '/promo/' | relative_url }}">Promo Bulan Ini</a>.</small></p>
+  {%- else %}
+  <p>Jadwal baru sedang kami siapkan. Tanyakan harga terbaru lewat WhatsApp.</p>
+  {%- endif %}
+</section>

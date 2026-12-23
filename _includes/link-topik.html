@@ -1,0 +1,5 @@
+{%- assign topik = site.pages | where: "layout", "topik" | sort: "title" -%}
+<p class="link-topik"><span>Panduan jadwal &amp; harga:</span>
+  {%- for t in topik %}{% if t.url != page.url %} <a href="{{ t.url | relative_url }}">{{ t.title }}</a>{% endif %}{% endfor %}
+  {%- for a in site.posts %}{% if a.tabel_harga and a.url != page.url %} <a href="{{ a.url | relative_url }}">{{ a.title }}</a>{% endif %}{% endfor %}
+</p>

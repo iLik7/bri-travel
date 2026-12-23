@@ -1,0 +1,7 @@
+{%- comment -%} Breadcrumb untuk Google. include.induk / include.induk_url opsional. {%- endcomment -%}
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+{"@type":"ListItem","position":1,"name":"Beranda","item":"{{ '/' | absolute_url }}"},
+{%- if include.induk %}{"@type":"ListItem","position":2,"name":{{ include.induk | jsonify }},"item":"{{ include.induk_url | absolute_url }}"},{% endif %}
+{"@type":"ListItem","position":{% if include.induk %}3{% else %}2{% endif %},"name":{{ include.nama | jsonify }},"item":"{{ page.url | absolute_url }}"}]}
+</script>

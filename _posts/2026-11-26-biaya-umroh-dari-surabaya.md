@@ -4,19 +4,17 @@ title: Biaya Umroh dari Surabaya 2027, Apa Saja yang Termasuk?
 judul: "Biaya Umroh dari Surabaya 2027: Kisaran Harga & Rinciannya | Barokah Ridho Ilahi"
 deskripsi: "Berapa biaya Umroh dari Surabaya untuk keberangkatan 2027? Kisaran harga paket, apa saja yang biasanya sudah termasuk, dan biaya tambahan yang perlu disiapkan."
 ringkasan: Kisaran harga paket Umroh dari Surabaya untuk musim 2027, apa saja yang biasanya sudah termasuk, dan biaya lain yang perlu Anda siapkan.
+tabel_harga: true
+diperbarui: 2026-12-24
 gambar: /images/sep2026-2-umroh-poster.jpg
 ---
 Pertanyaan yang paling sering masuk ke WhatsApp kami: **"Umroh dari Surabaya berapa sih biayanya?"** Jawabannya tergantung musim, lama perjalanan, maskapai, dan jarak hotel ke Masjid.
 
-## Kisaran harga paket kami
+## Musim mana yang lebih hemat?
 
-Untuk promo keberangkatan dari Surabaya di akhir 2026 sampai awal 2027, paket kami berada di kisaran **Rp 34 juta sampai Rp 49 juta per orang**:
-
-- **Umroh Liburan** (Desember–Januari): sekitar Rp 37 juta.
-- **Umroh Ramadhan**: mulai Rp 39 juta (all in). Paket akhir Ramadhan lebih tinggi karena musim paling ramai.
-- **Umroh Syawal**: mulai Rp 34 juta.
-
-Harga bisa berubah sewaktu-waktu mengikuti harga tiket dan hotel. Daftar terbaru selalu ada di halaman [Promo Bulan Ini](/promo/).
+- **Umroh Syawal** biasanya lebih hemat dari akhir Ramadhan karena puncak keramaian sudah lewat. Lihat [jadwal Umroh Syawal 2027](/umroh-syawal-2027/).
+- **Umroh Ramadhan** lebih tinggi, terutama sepuluh malam terakhir yang paling ramai. Lihat [jadwal Umroh Ramadhan 2027](/umroh-ramadhan-2027/).
+- **Umroh Januari** cocok kalau Anda ingin berangkat sebelum Ramadhan. Harganya mengikuti durasi dan hotel yang dipilih.
 
 ## Biasanya sudah termasuk
 
