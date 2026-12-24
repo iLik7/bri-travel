@@ -84,8 +84,12 @@
   <div class="wrap kontak-grid">
     <div class="kontak-item">
       <h3>Telepon / WhatsApp</h3>
+      {%- if u.wa_konsultan == u.wa_cs %}
+      <p><a href="https://wa.me/{{ u.wa_cs }}?text={{ wa_pesan }}" target="_blank" rel="noopener">{{ u.wa_cs_tampil }}</a><br><small>Customer Service &amp; Umroh Consultant</small></p>
+      {%- else %}
       <p><a href="https://wa.me/{{ u.wa_cs }}?text={{ wa_pesan }}" target="_blank" rel="noopener">{{ u.wa_cs_tampil }}</a><br><small>Customer Service</small></p>
       <p><a href="https://wa.me/{{ u.wa_konsultan }}?text={{ wa_pesan }}" target="_blank" rel="noopener">{{ u.wa_konsultan_tampil }}</a><br><small>Umroh Consultant</small></p>
+      {%- endif %}
     </div>
     <div class="kontak-item">
       <h3>Email</h3>
